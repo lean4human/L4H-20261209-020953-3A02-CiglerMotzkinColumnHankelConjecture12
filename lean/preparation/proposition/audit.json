@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=0 the only path is the empty path ending at k=0. The k=0 guard makes the contribution from height −1 zero.",
+      "clause": "weighted-motzkin-paths",
+      "conclusion": "The three predecessor contributions and initial row are exactly recurrence (1.1), which by induction gives the weight sum M_{n,k}(t).",
+      "definitions": "ciglerColumnMoment partitions the weighted paths by their last step from k−1, k or k+1. Polynomial.X represents the common horizontal weight t.",
+      "dependencies": "Natural recursion and univariate polynomials over ℤ.",
+      "hypotheses": "Paths begin at (0,0), remain at nonnegative height, and have weight 1 for each up or down step and t for every horizontal step.",
+      "nonvacuity": "For example M_{0,0}=1, M_{1,0}=t, M_{1,1}=1. Each moment is a polynomial with integer coefficients.",
+      "quantifiers": "For all natural path lengths n and nonnegative terminal heights k, with the final conjecture restricted to positive k.",
+      "scope_and_credit": "Johann Cigler, arXiv:2204.09910v4, p. 1, equation (1.1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=0, the matrix is empty and its determinant is 1, as the author explicitly requires after (1.4).",
+      "clause": "shifted-hankel-and-series",
+      "conclusion": "The coefficient function for PowerSeries.mk is exactly d_m^{(k)}(n,t), so the series is D_m^{(k)}(x,t).",
+      "definitions": "ciglerColumnHankel is the determinant of the Fin n matrix whose i,j entry is the moment at m+i+j and height k.",
+      "dependencies": "Mathlib matrix determinant over a commutative ring and coefficientwise formal power series.",
+      "hypotheses": "The determinant uses the uniform horizontal weight t and the path moments already defined by recurrence.",
+      "nonvacuity": "Every determinant exists over ℤ[t] and the generating series has constant coefficient one.",
+      "quantifiers": "For every nonnegative shift m and determinant size n, both matrix indices range over 0 through n−1. The column k is fixed within each series.",
+      "scope_and_credit": "Cigler, pp. 2 and 5, equations (1.4) and (1.23).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The recurrence starts at r=0 and yields L_2=t²−2.",
+      "clause": "lucas-polynomials",
+      "conclusion": "Recurrence (1.16) and both initial values agree literally with the paper.",
+      "definitions": "ciglerColumnLucas is 2 at index zero, Polynomial.X at index one, and t L_{r+1}−L_r at r+2.",
+      "dependencies": "Natural two-step recursion in Polynomial ℤ.",
+      "hypotheses": "The subtraction and multiplication are in ℤ[t], with no assumption on the specialization of t.",
+      "nonvacuity": "Since each value is integral polynomial, the construction retains t=0,1,2, as well as generic t.",
+      "quantifiers": "For every natural r, the initial values and two-step recurrence determine L_r in the coefficient variable t.",
+      "scope_and_credit": "Cigler, p. 4, equation (1.16).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The r=0 factor is used exactly at the final j for even m. It is a separate linear factor even though L_0=2.",
+      "clause": "normalized-denominator-factors",
+      "conclusion": "Both branches give the exact A_{k,r} of equation (1.28): 1−e x^{k+1}, or 1−e L_r(t)x^{k+1}+x^{2(k+1)}.",
+      "definitions": "ciglerColumnFactor defines e=(-1)^{choose(k+1,2)} in ℤ[t], with Polynomial.C embedding the coefficient and the outer X denoting x.",
+      "dependencies": "Polynomial arithmetic, constants, Lucas recursion and binomial parity.",
+      "hypotheses": "The columns are positive by (1.23). The equality choose(k+1,2)−choose(k−1,2)=2k−1 makes the signs in (1.28) equivalent.",
+      "nonvacuity": "All factors have constant coefficient 1, hence are units as formal power series over ℤ[t].",
+      "quantifiers": "For every positive k and natural Lucas index r, the factor is linear in x^{k+1} for r=0 and quadratic in x^{k+1} for r>0.",
+      "scope_and_credit": "Cigler, pp. 6–7, equations (1.26)–(1.28).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m=0 the sole factor is A_{k,0} raised to one. At even m the last factor has r=0.",
+      "clause": "binomial-denominator",
+      "conclusion": "The factor powers reproduce the binomial multiplicities of (1.29), including all shifts.",
+      "definitions": "ciglerBinomialDenominator uses range(m/2+1), Lucas index (k+1)(m−2j), and exponent Nat.choose m j.",
+      "dependencies": "Finite products, natural division by two, Nat.choose and polynomial arithmetic.",
+      "hypotheses": "The product range ensures 2j≤m, so natural subtraction agrees with ordinary integer subtraction; k≥1.",
+      "nonvacuity": "The product is a unit in the formal-series ring since each factor has constant coefficient one.",
+      "quantifiers": "For all natural m, the finite product indexes exactly j=0,…,floor(m/2), including both endpoints.",
+      "scope_and_credit": "Cigler, p. 7, Conjecture 1.2, equation (1.29). The smaller exponents of Conjecture 1.3 are an independently stated strengthening.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The m=0 case is (1.26) with R=1. For even m use the linear middle factor, and coefficientwise evaluation permits every specialization t including 0,1,2.",
+      "clause": "positive-column-rational-series",
+      "conclusion": "Multiplication by the denominator yields R. Its constant term is one by the empty determinant, and division by the denominator unit recovers the quotient in (1.29).",
+      "definitions": "PowerSeries.mk takes ciglerColumnHankel k m as its coefficient function. Both the numerator and denominator polynomials are coerced to PowerSeries ℤ[X].",
+      "dependencies": "PowerSeries.mk, polynomial coercion, unit criterion in formal power series, and specialization of polynomial coefficients.",
+      "hypotheses": "The path weight t is an indeterminate in ℤ[X]; the outer x is the series variable. The denominator is precisely the binomial product in (1.29).",
+      "nonvacuity": "The equality asserts finite support of the multiplied series and does not follow just from existence of a power series. The numerator is determined uniquely by the product.",
+      "quantifiers": "For each k,m in ℕ with 0<k, there exists an integer polynomial in t and x. The equality covers every coefficient n≥0.",
+      "scope_and_credit": "Johann Cigler poses Conjecture 1.2 in v4, p. 7. The zero-shift determinant is credited to Johann Cigler and Christian Krattenthaler, Theorem 1, as cited on p. 6. TrureTuring's fixed Conjecture 1.3 theorem gives the positive shifts via Pascal's inequality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "681c968f3dae7a91722f236662bf2fb09faef82784ecd9d29797226e967329ce",
+  "repository": "lean4human/L4H-20261209-020953-3A02-CiglerMotzkinColumnHankelConjecture12",
+  "reviewer_operation": "site-review-4bC99i72q2Nqt_mKfcvjt2THDnY09UNVQrem4U4FgzI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived fixed v4 PDF pages 1, 2, 4–7 give the definitions, positive-column range, signs, denominator multiplicities and numerator ring. The v2 and v3 statements have the same (1.29). The v1 reduced-exponent conjecture corresponds to the later Conjecture 1.3. The accepted bilingual manuscript agrees with the original mathematical scope and its English root and portal manuscripts copy the request. The formal Target.lean and portal preparation copy have the digest in the review entry, and exactly reproduce the Lean payload of the publication request. The constant term permits reversible clearing of the denominator and the coefficient ring preserves all specializations. The comparison of the public and administrative catalogs, import queue and same-paper scope registry finds no duplicate of this exact proposition. Theorem 1.1, Conjectures 1.3 and 1.4, the specialized formulas, the boundary-weighted generalizations and generic coprimality have distinct conclusions.",
+  "source_digest": "a2a0a0783030d74dff7f1f7fce542eafb06c4bbe19dd24e9457d6161811eb7ac",
+  "target_id": "proposition"
+}
