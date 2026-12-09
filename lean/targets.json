@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-020953-3A02-CiglerMotzkinColumnHankelConjecture12",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every such $k,m$, show that there is a polynomial $R_m^{(k)}(x,t)\\in\\mathbb Z[t][x]$ with\n$$\nD_m^{(k)}(x,t)=\n\\frac{R_m^{(k)}(x,t)}\n{\\displaystyle\\prod_{j=0}^{\\lfloor m/2\\rfloor}\n A_{k,(k+1)(m-2j)}(x,t)^{\\binom mj}}.\n$$\nThe quotient is taken in $\\mathbb Z[t][[x]]$. Each denominator factor has constant term $1$, so the identity fixes $R_m^{(k)}(0,t)=1$ and can be specialized coefficientwise at any $t$, including $t=0,1,2$. For even $m$ the factor at $j=m/2$ uses $A_{k,0}$. At shift $m=0$ the formula recovers (1.26), with numerator $1$.",
+          "title": "Cigler’s Conjecture 1.2 on binomial denominator exponents for Motzkin-column Hankel series",
+          "value": "The product gives a uniform polynomial denominator for the Hankel determinant series of each positive Motzkin column, including at special values of the path weight."
+        },
+        "zh": {
+          "statement": "证明对于每组这样的 $k,m$，存在多项式 $R_m^{(k)}(x,t)\\in\\mathbb Z[t][x]$，使得\n$$\nD_m^{(k)}(x,t)=\n\\frac{R_m^{(k)}(x,t)}\n{\\displaystyle\\prod_{j=0}^{\\lfloor m/2\\rfloor}\n A_{k,(k+1)(m-2j)}(x,t)^{\\binom mj}}.\n$$\n分式在形式幂级数环 $\\mathbb Z[t][[x]]$ 中理解。分母各因子的常数项均为 $1$，所以恒等式确定了 $R_m^{(k)}(0,t)=1$，并可逐系数取任意 $t$，包括 $t=0,1,2$。当 $m$ 为偶数时，$j=m/2$ 对应因子 $A_{k,0}$。移位 $m=0$ 时即为式 (1.26)，分子为 $1$。",
+          "title": "Cigler 猜想 1.2：Motzkin 列 Hankel 生成函数分母的二项式指数",
+          "value": "该乘积为每个正列的 Motzkin 路径 Hankel 行列式生成函数给出统一的多项式分母，并适用于路径权重的各个特化。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Johann Cigler"
+        ],
+        "locator": "arXiv:2204.09910v4, §1, p. 7, Conjecture 1.2, equation (1.29); factors in (1.28), series and column range in (1.23).",
+        "path": "README.md",
+        "prior_credit": "Cigler posed (1.29) for positive columns. The zero shift is given by (1.26), from Cigler and Krattenthaler’s Some determinants of path generating functions, Theorem 1. For the zero column, Theorem 1.1 credits Krattenthaler’s Corollary 9. The fixed TrureTuring theorem proves the stronger positive-shift formula (1.30). Multiplying its numerator by the extra factors with exponents $\\binom mj-1-j(m-j)$ gives the numerator in (1.29).",
+        "revision": "fa5692eb8d7b001a0346c910b326b9eee9b0e800",
+        "sha256": "a2a0a0783030d74dff7f1f7fce542eafb06c4bbe19dd24e9457d6161811eb7ac"
+      },
+      "state": "preparing",
+      "target_digest": "50c105d993c9ee9ab1c29383ef66d44c244c3e7920a6fdb2f28ce45e9be5ef5c"
+    }
+  }
 }
