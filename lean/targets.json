@@ -24,6 +24,30 @@
           "value": "该乘积为每个正列的 Motzkin 路径 Hankel 行列式生成函数给出统一的多项式分母，并适用于路径权重的各个特化。"
         }
       },
+      "review": {
+        "boundary_cases": "Empty determinant 1, zero-shift series (1.26), central linear factor at even m, and arbitrary coefficientwise specialization, including t=0,1,2.",
+        "correspondence": {
+          "conclusion": "Existence of an integer polynomial numerator for the denominator prescribed in (1.29), interpreted as an identity of formal power series.",
+          "correspondence": "The recurrence matches by last-step decomposition. The determinant entries, Lucas recursion, signed factors and inclusive product agree term by term. Multiplication by the product is equivalent to its quotient because the product has constant coefficient 1.",
+          "definitions": "The paper defines weighted Motzkin moments in (1.1), the shifted Hankel determinants in (1.4), Lucas polynomials in (1.16), the positive-column series in (1.23), and the factors in (1.28).",
+          "hypotheses": "Each positive column k, every nonnegative shift m, and common horizontal weight t as an indeterminate over ℤ.",
+          "reviewer": "site-review-4bC99i72q2Nqt_mKfcvjt2THDnY09UNVQrem4U4FgzI",
+          "scope": "The complete Conjecture 1.2, with the already known zero shift (1.26). Theorem 1.1 addresses column zero; Conjecture 1.3 specifies smaller exponents and exact numerator degree; Conjecture 1.4 evaluates shift two. The separate specialized reciprocity, boundary-weight and down-weight claims and coprimality questions have their own locators.",
+          "source_statement": "Johann Cigler, Some remarks and conjectures about Hankel determinants of polynomials which are related to Motzkin paths, arXiv:2204.09910v4 (2022), p. 7, Conjecture 1.2, (1.29). The same numbered formula occurs in v2 and v3; v1 has the stronger reduced-denominator conjecture."
+        },
+        "dependencies": "Original equations (1.1), (1.4), (1.16), (1.23), (1.26), (1.28), (1.29); Mathlib polynomial, matrix determinant and formal power series.",
+        "domains": "Nonnegative path lengths, terminal heights, shifts and determinant sizes, positive columns, polynomials ℤ[t][x] and formal series ℤ[t][[x]].",
+        "evidence": {
+          "audit_sha256": "39eb11ff61c02b049bfb1b310a5bfef46f08de6c09c823a23274425f1729e21d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "681c968f3dae7a91722f236662bf2fb09faef82784ecd9d29797226e967329ce"
+        },
+        "nonvacuity": "The denominator is a formal-series unit, but existence of a polynomial numerator is the substantive assertion that the product series has finite support. The constant coefficient forces R(0,t)=1.",
+        "preparer": "site-publication-fa5692eb8d7b001a0346c910b326b9eee9b0e800",
+        "reviewer": "site-review-4bC99i72q2Nqt_mKfcvjt2THDnY09UNVQrem4U4FgzI",
+        "source_sha256": "a2a0a0783030d74dff7f1f7fce542eafb06c4bbe19dd24e9457d6161811eb7ac",
+        "target_digest": "50c105d993c9ee9ab1c29383ef66d44c244c3e7920a6fdb2f28ce45e9be5ef5c"
+      },
       "source": {
         "authors": [
           "Johann Cigler"
@@ -34,7 +58,7 @@
         "revision": "fa5692eb8d7b001a0346c910b326b9eee9b0e800",
         "sha256": "a2a0a0783030d74dff7f1f7fce542eafb06c4bbe19dd24e9457d6161811eb7ac"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "50c105d993c9ee9ab1c29383ef66d44c244c3e7920a6fdb2f28ce45e9be5ef5c"
     }
   }
